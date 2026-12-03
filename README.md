@@ -78,6 +78,7 @@ Use this table for **first-pass filtering**. The detailed project notes below ad
 | TensorZero | [tensorzero/tensorzero](https://github.com/tensorzero/tensorzero) | Rust | Apache-2.0 | Teams that want an LLM gateway tied to observability, evaluation, optimization, and experimentation. | Rust gateway, model access layer, feedback/evaluation loop, experimentation-oriented LLMOps platform. | Broader platform than a standalone proxy; teams should confirm they want the surrounding LLMOps workflow, not only request routing. |
 | CoderPlan | [coderplan.ai](https://coderplan.ai) | — | Proprietary | Developers who want a managed LLM API gateway for Claude Code, Cursor, Codex CLI, and Gemini CLI without self-hosting. | OpenAI-compatible API, pay-per-use, Claude/GPT/Gemini/DeepSeek models, Hong Kong/Singapore edge nodes, free credits for new users. | Hosted service (not open-source); best fit for developers who want zero-config API access rather than self-hosted gateway infrastructure. |
 | FerryAPI | [ferryapi.io](https://www.ferryapi.io/) | — | Proprietary | Developers and teams that want a managed OpenAI-compatible gateway for production apps. | OpenAI-compatible API, public docs, prepaid usage-based billing, developer API key management, and lower-cost model access positioning. | Hosted service (not open-source); teams should validate pricing, provider behavior, data handling, and service terms before adoption. |
+| SandBase | [sandbase.ai](https://www.sandbase.ai) | — | Proprietary | Developers who want one hosted API key and prepaid balance for LLMs plus media and data APIs. | OpenAI-compatible and Anthropic Messages endpoints, same-model fallback across upstream providers, per-key spending limits, pay-per-call billing, MCP server and CLI. | Hosted service (not open-source; only the CLI is); teams should validate pricing, provider behavior, data handling, and service terms before adoption. |
 
 <a id="projects"></a>
 
@@ -751,6 +752,28 @@ FerryAPI is a managed OpenAI-compatible AI API gateway for production applicatio
 - Proprietary hosted service rather than an open-source repository, so teams cannot self-host or audit source code from this listing.
 - Pricing, provider behavior, model availability, data handling, and service terms should be validated directly before production adoption.
 - Less suitable for teams that need Kubernetes-native deployment, private-network routing, or full infrastructure ownership.
+
+#### SandBase
+
+- Website: [sandbase.ai](https://www.sandbase.ai)
+- Docs: [sandbase.ai/docs](https://www.sandbase.ai/docs)
+- Language: Not applicable for the hosted service
+- License: Proprietary
+
+SandBase is a managed gateway that provides one API key and one prepaid balance for LLMs, image/video/audio models, and data APIs. LLM traffic goes through an OpenAI-compatible endpoint (`https://api.sandbase.ai/v1`) that also accepts Anthropic Messages requests.
+
+**Pros**
+
+- OpenAI-compatible and Anthropic Messages API surface for existing clients.
+- Same-model fallback across upstream providers.
+- Per-key spending limits and pay-per-call billing with no subscription.
+- MCP server and open-source CLI for agent and terminal workflows.
+
+**Cons**
+
+- Proprietary hosted service rather than an open-source repository; only the CLI is open source.
+- Pricing, provider behavior, model availability, data handling, and service terms should be validated directly before production adoption.
+- Less suitable for teams that need self-hosting, private-network routing, or full infrastructure ownership.
 
 <a id="choosing-a-gateway"></a>
 
